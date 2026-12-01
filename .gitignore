@@ -1,0 +1,7 @@
+
+_build/
+jobs/*/[0-9]*.png
+jobs/*/[0-9]*.jpg
+jobs/*/[0-9]*.jpeg
+jobs/*/[0-9]*.webp
+jobs/*/short.mp4

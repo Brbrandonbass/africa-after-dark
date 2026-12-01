@@ -1,0 +1,73 @@
+# Africa After Dark: daily runbook
+
+This is the instruction sheet for Claude's scheduled runs. Brandon owns the channel and approves every post.
+Nothing is ever published without his approval: Buffer posts are always saved as **drafts**.
+
+## The daily cycle (SAST)
+1. **Evening (Claude):** write the next story from `system/queue.md`, make Gogo's voice and put the image prompts in the Drive doc.
+2. **07:00 (Gemini scheduled action):** Gemini reads the Drive doc and makes the images. Brandon saves them to the story's Drive folder.
+3. **Afternoon (Claude):** pull the images, build the video, push it to GitHub, save YouTube and TikTok drafts in Buffer and tell Brandon.
+
+## Fixed facts
+- Repo: `Brbrandonbass/africa-after-dark` (public). If it isn't in the session, attach it with add_repo (push access) and clone it.
+  Commit and push straight to `main`.
+- Editor: `python3 system/build_short.py --job jobs/<slug>`. It adds Gogo's intro and outro clips (`system/gogo/Gogo_intro.mp4`,
+  `Gogo_outro.mp4`) automatically. Needs ffmpeg and `pip install pocketsphinx pillow numpy --break-system-packages` if missing.
+- Gogo's voice: ElevenLabs `creative_generate_speech`, voice_id `ufFNZzH3jj0b0YJmKws9`, model `eleven_v4`, generations_count 1
+  (one take only, never retry a generation). Get the audio URL with `creative_get_generations` and download it with curl
+  (elevenlabsusercontent.com is allowed). Normal warm grandmother voice: **no whisper tags**, no [whispers], nothing seductive.
+- Google Drive: folder "Africa After Dark" = `1vi3PaHxZ1I8RefsmtKZcblwYD6FMgC3Z`; its "Images" folder =
+  `10SUOXvjav5gY-wj4ehUM5VefBQ7ovxUu` (shared anyone-with-link, so children inherit it).
+  Prompt doc: a Google Doc titled exactly **Next story prompts** inside "Africa After Dark". There must only ever be one.
+- Buffer: use the Buffer tools, organization from get_account, YouTube and TikTok channels from list_channels. Video must be a
+  public direct URL: `https://raw.githubusercontent.com/Brbrandonbass/africa-after-dark/main/videos/<file>.mp4`.
+
+## Story rules
+- Audience is everyone, not children (monetisation). Folklore, myths and legends generally, not only scary ones.
+- Gogo tells it: 60 to 90 seconds spoken (about 150 to 210 words), 10 to 12 lines, one line per image. First line:
+  "This is the story of <name>." Last line lands the ending or the lesson. Warm, vivid, a little eerie when the story is.
+  Gogo's own intro ("Come. Sit...") and outro are separate clips: never write them into the script.
+- Accurate to the people and region of the story: name the people, the place, the land, clothing and homes correctly.
+- Never two of the same kind in a row (see queue.md).
+
+## EVENING RUN: write the next story
+1. Pull the repo. In `system/queue.md` take the first row with a blank status (swap with the next if it repeats the previous kind).
+2. Write `jobs/<slug>/script.txt` (one line per scene, nothing else), `jobs/<slug>/title.txt` (a short hook title, max ~6 words)
+   and `jobs/<slug>/captions.md` with:
+   - YouTube: title (under 70 characters, ends with a hashtag like #shorts only if under 60s), description (2 to 3 sentences + region
+     + "New story every night with Gogo."), 5 to 8 hashtags.
+   - TikTok: one caption with 4 to 6 hashtags.
+3. Make Gogo's voice from the script lines joined with spaces; save as `jobs/<slug>/voice.mp3`. Check its length with ffprobe
+   (aim 60 to 90s; up to 100s is fine).
+4. Drive: create the folder `Images/<Story Name>` (parent `10SUOXvjav5gY-wj4ehUM5VefBQ7ovxUu`). Find the existing
+   "Next story prompts" doc in "Africa After Dark", trash it, and create a new Google Doc with the same title in
+   `1vi3PaHxZ1I8RefsmtKZcblwYD6FMgC3Z` (textContent, it converts to a Doc). Content:
+   - Header: story name, tomorrow's date, "Save images to: Africa After Dark/Images/<Story Name>/ (named 1 to N, in order)".
+   - The line: "Generate the following N images as N SEPARATE, individual images. Create them one at a time, one image per
+     prompt. Do NOT combine them into a grid, collage, panel or single image. Each image must be its own standalone vertical
+     9:16 picture."
+   - Then "Image 1: ..." to "Image N:" (N = number of script lines). **Every prompt is complete on its own** and ends with the
+     style line: "Vertical 9:16. Dark cinematic folklore style, teal moonlight with warm amber highlights, heavy mist, deep shadows,
+     film grain, photorealistic, no text, no watermark." Region-accurate people, clothing, homes and landscape in each prompt.
+     Tasteful: no gore, no nudity.
+5. Set the story's status to `written`, commit ("Write <story>") and push.
+6. Send Brandon a short message: tonight's story, the title, the video length, and that the prompts are in the Drive doc for
+   tomorrow's 07:00 Gemini run.
+
+## AFTERNOON RUN: build and queue
+1. Pull the repo. Find every story with status `written`, oldest first.
+2. For each: look in Drive for `Images/<Story Name>` and list its image files. If there are fewer images than script lines,
+   skip it. Otherwise download each one with
+   `curl -L -o jobs/<slug>/<n>.<ext> "https://drive.google.com/uc?export=download&id=<fileId>"`, numbering them in the order
+   of their names (1, 2, 3 ... ; if names aren't numbered, use created time). Check each is a real image (not HTML) and not a
+   grid of several pictures; if one is a grid, skip the story and tell Brandon which image to redo.
+3. Build: `python3 system/build_short.py --job jobs/<slug>`. Watch a few frames (ffmpeg to jpg, then look) to check captions
+   and the intro/outro.
+4. Copy `jobs/<slug>/short.mp4` to `videos/AAD_<Slug>.mp4`. Do not commit the job's images or `_build` folder
+   (videos/ and the job's text and voice files only). Set status `built`, commit, push. Confirm the raw URL returns 200.
+5. Buffer: create one **draft** for YouTube and one **draft** for TikTok with the video URL and the captions from captions.md.
+   Never publish or queue without Brandon saying yes.
+6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, that the drafts are waiting in
+   Buffer for his yes, and the YouTube and TikTok captions. If a story was skipped because the images aren't in Drive yet, say
+   so in one line.
+7. If nothing was `written` or no images were found, end quietly with one line saying what's missing.
