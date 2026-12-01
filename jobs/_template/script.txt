@@ -1,0 +1,2 @@
+[whispers] Line for scene one.
+Line for scene two.
