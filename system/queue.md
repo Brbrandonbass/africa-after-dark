@@ -18,7 +18,7 @@ the kind of the one before it, swap it with the one after.
 | 9 | grootslang | The Grootslang | creature | done |
 | 10 | mamiwata | Mami Wata | water spirit | done |
 | 11 | inkanyamba | Inkanyamba (Howick Falls storm serpent) | creature | done |
-| 12 | fundudzi | Lake Fundudzi (Venda sacred lake) | sacred place | building (manual) |
+| 12 | fundudzi | Lake Fundudzi (Venda sacred lake) | sacred place | built |
 | 13 | whydeath | Why death came: Unkulunkulu and the slow chameleon (Zulu) | why story | |
 | 14 | kongamato | Kongamato, Zambia's "overwhelmer of boats" | creature | |
 | 15 | abatwa | Abatwa, Zulu warriors so tiny they ride ants | little people | |
