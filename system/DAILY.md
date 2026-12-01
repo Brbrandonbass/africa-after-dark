@@ -58,8 +58,10 @@ Nothing is ever published without his approval: Buffer posts are always saved as
 1. Pull the repo. Find every story with status `written`, oldest first.
 2. For each: look in Drive for `Images/<Story Name>` and list its image files. If there are fewer images than script lines,
    skip it. Otherwise download each one with
-   `curl -L -o jobs/<slug>/<n>.<ext> "https://drive.google.com/uc?export=download&id=<fileId>"`, numbering them in the order
-   of their names (1, 2, 3 ... ; if names aren't numbered, use created time). Check each is a real image (not HTML) and not a
+   `curl -L -o jobs/<slug>/<n>.<ext> "https://drive.google.com/uc?export=download&id=<fileId>"`, then LOOK at every image and match
+   each one to its prompt in the Drive doc / script line to set the order 1..N. Never trust file names or upload order
+   (iPhone uploads arrive as IMG_xxxx in reverse or random order). Use only real JPG/PNG files of at least ~700px wide;
+   ignore extensionless files (those are Gemini web pages) and tiny previews under ~400px. Check each is a real image (not HTML) and not a
    grid of several pictures; if one is a grid, skip the story and tell Brandon which image to redo.
 3. Build: `python3 system/build_short.py --job jobs/<slug>`. Watch a few frames (ffmpeg to jpg, then look) to check captions
    and the intro/outro.
