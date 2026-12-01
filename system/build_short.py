@@ -13,6 +13,8 @@ The job folder holds:
   1.png..N.png images, one per scene line (any image format; sorted by name)
   voice.mp3    the ElevenLabs voiceover
   music.mp3    optional ambient track
+  intro.mp4 / outro.mp4  optional storyteller clips; if absent, gogo/Gogo_intro.mp4 and
+               gogo/Gogo_outro.mp4 next to this script are used. --no-bookends skips them.
 Output: <job>/short.mp4
 """
 import argparse, glob, json, os, re, shutil, subprocess, sys, wave
@@ -264,6 +266,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--job", required=True)
     ap.add_argument("--out")
+    ap.add_argument("--intro"); ap.add_argument("--outro")
+    ap.add_argument("--no-bookends", action="store_true")
     a = ap.parse_args()
     job = a.job.rstrip("/")
     tmp = os.path.join(job, "_build"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
@@ -336,7 +340,8 @@ def main():
 
     # captions + title, audio mix
     ass = os.path.join(tmp, "captions.ass"); build_ass(words, times, title, ass)
-    out = a.out or os.path.join(job, "short.mp4")
+    final = a.out or os.path.join(job, "short.mp4")
+    out = os.path.join(tmp, "story.mp4")
     vf = (f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.35:t=fill:enable='lt(t,{TITLE_DUR - 0.3})',"
           f"subtitles={ass}:fontsdir={FONT_DIR}")
     cmd = ["ffmpeg", "-y", "-i", joined, "-i", voice]
@@ -353,7 +358,28 @@ def main():
     run(cmd)
     json.dump({"method": method, "scene_starts": starts, "words": [[w["text"], *t] for w, t in zip(words, times)]},
               open(os.path.join(tmp, "timing.json"), "w"), indent=1)
-    print(f"done: {out} ({total:.1f}s)")
+    def pick(arg, name):
+        if a.no_bookends: return None
+        for c in [arg, os.path.join(job, f"{name}.mp4"), os.path.join(HERE, "gogo", f"Gogo_{name}.mp4")]:
+            if c and os.path.exists(c): return c
+        return None
+    intro, outro = pick(a.intro, "intro"), pick(a.outro, "outro")
+    parts = [x for x in [intro, out, outro] if x]
+    if len(parts) == 1:
+        shutil.copy(out, final)
+    else:
+        ins, fc = [], []
+        for i, pth in enumerate(parts):
+            ins += ["-i", pth]
+            fc.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,"
+                      f"setsar=1,format=yuv420p,fade=t=in:d=0.25,fade=t=out:st={duration(pth) - 0.25:.2f}:d=0.25[v{i}]")
+            fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11,"
+                      f"apad,atrim=0:{duration(pth):.3f}[a{i}]")
+        fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
+        run(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", final])
+    print(f"done: {final} ({duration(final):.1f}s; intro={'yes' if intro else 'no'}, outro={'yes' if outro else 'no'})")
 
 
 if __name__ == "__main__":
