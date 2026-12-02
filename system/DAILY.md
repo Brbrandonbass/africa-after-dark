@@ -24,7 +24,7 @@ Nothing is ever published without his approval: Buffer posts are always saved as
 
 ## Story rules
 - Audience is everyone, not children (monetisation). Folklore, myths and legends generally, not only scary ones.
-- Gogo tells it: 60 to 90 seconds spoken (about 150 to 210 words), 10 to 12 lines, one line per image. First line:
+- Gogo tells it: 60 to 90 seconds spoken (150 to 190 words MAX, count them), 10 to 12 lines, one line per image. First line:
   "This is the story of <name>." Last line lands the ending or the lesson. Warm, vivid, a little eerie when the story is.
   Gogo's own intro ("Come. Sit...") and outro are separate clips: never write them into the script.
 - Accurate to the people and region of the story: name the people, the place, the land, clothing and homes correctly.

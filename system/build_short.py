@@ -353,7 +353,7 @@ def main():
     else:
         af += ";[vo]anull[a]"
     cmd += ["-filter_complex", f"[0:v]{vf}[v];" + af, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out]
     run(cmd)
     json.dump({"method": method, "scene_starts": starts, "words": [[w["text"], *t] for w, t in zip(words, times)]},
@@ -377,7 +377,7 @@ def main():
                       f"apad,atrim=0:{duration(pth):.3f}[a{i}]")
         fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
         run(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
-             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
              "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", final])
     print(f"done: {final} ({duration(final):.1f}s; intro={'yes' if intro else 'no'}, outro={'yes' if outro else 'no'})")
 
