@@ -37,6 +37,8 @@ Nothing is ever published without his approval: Buffer posts are always saved as
    - YouTube: title (under 70 characters, ends with a hashtag like #shorts only if under 60s), description (2 to 3 sentences + region
      + "New story every night with Gogo."), 5 to 8 hashtags.
    - TikTok: one caption with 4 to 6 hashtags.
+   - Instagram: the TikTok hook line + one sentence naming the people/place + "New story every night.", then 6 to 8 hashtags
+     including #africaafterdark.
 3. Make Gogo's voice from the script lines joined with spaces; save as `jobs/<slug>/voice.mp3`. Check its length with ffprobe
    (aim 60 to 90s; up to 100s is fine).
 4. Drive: create the folder `Images/<Story Name>` (parent `10SUOXvjav5gY-wj4ehUM5VefBQ7ovxUu`). Find the existing
@@ -67,9 +69,11 @@ Nothing is ever published without his approval: Buffer posts are always saved as
    and the intro/outro.
 4. Copy `jobs/<slug>/short.mp4` to `videos/AAD_<Slug>.mp4`. Do not commit the job's images or `_build` folder
    (videos/ and the job's text and voice files only). Set status `built`, commit, push. Confirm the raw URL returns 200.
-5. Buffer: create one **draft** for YouTube and one **draft** for TikTok with the video URL and the captions from captions.md.
+5. Buffer: create one **draft** each for YouTube, TikTok and Instagram with the video URL and the captions from captions.md.
+   Instagram channel is africaafterdark2026 (service instagram): post type reel, shouldShareToFeed true. If captions.md has no
+   Instagram section, write one in the same style.
    Never publish or queue without Brandon saying yes.
 6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, that the drafts are waiting in
-   Buffer for his yes, and the YouTube and TikTok captions. If a story was skipped because the images aren't in Drive yet, say
+   Buffer for his yes, and the YouTube, TikTok and Instagram captions. If a story was skipped because the images aren't in Drive yet, say
    so in one line.
 7. If nothing was `written` or no images were found, end quietly with one line saying what's missing.
