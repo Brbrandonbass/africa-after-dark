@@ -37,7 +37,7 @@ Nothing is ever published without his approval: Buffer posts are always saved as
    - YouTube: title (under 70 characters, ends with a hashtag like #shorts only if under 60s), description (2 to 3 sentences + region
      + "New story every night with Gogo."), 5 to 8 hashtags.
    - TikTok: one caption with 4 to 6 hashtags.
-   - Instagram: the TikTok hook line + one sentence naming the people/place + "New story every night.", then 6 to 8 hashtags
+   - Instagram: the TikTok hook line + one sentence naming the people/place + "New story every night.", then EXACTLY 5 hashtags (Instagram allows max 5)
      including #africaafterdark.
 3. Make Gogo's voice from the script lines joined with spaces; save as `jobs/<slug>/voice.mp3`. Check its length with ffprobe
    (aim 60 to 90s; up to 100s is fine).
