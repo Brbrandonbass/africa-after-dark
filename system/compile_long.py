@@ -77,6 +77,11 @@ def main():
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "medium", "-crf", "23",
          "-c:a", "aac", "-b:a", "160k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-movflags", "+faststart", a.out])
     print(f"done: {a.out} ({duration(a.out) / 60:.1f} min, {len(a.videos)} stories)")
+    t = duration(parts[0])
+    print("chapters:\n0:00 Gogo by the fire")
+    for v, part in zip(a.videos, parts[1:-1]):
+        print(f"{int(t // 60)}:{int(t % 60):02d} {story_title(v)}")
+        t += duration(part)
 
 
 if __name__ == "__main__":
