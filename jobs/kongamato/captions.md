@@ -10,3 +10,8 @@ In the Jiundu swamp of northwestern Zambia, Kaonde fishermen tie a charm to ever
 
 ## TikTok
 He cut the charm off his canoe and paddled into the swamp at dusk… 🦇 #africanfolklore #zambia #kongamato #cryptid #storytime
+
+## Instagram
+He cut the charm off his canoe and paddled into the swamp at dusk… 🦇 A Kaonde legend from the Jiundu swamp of North-Western Zambia. New story every night.
+
+#africaafterdark #africanfolklore #zambia #kongamato #cryptid
