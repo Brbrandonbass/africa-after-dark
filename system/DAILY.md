@@ -1,12 +1,15 @@
 # Africa After Dark: daily runbook
 
-This is the instruction sheet for Claude's scheduled runs. Brandon owns the channel and approves every post.
-Nothing is ever published without his approval: Buffer posts are always saved as **drafts**.
+This is the instruction sheet for Claude's scheduled runs. Brandon owns the channel.
+Since 3 Dec 2026 Brandon has given standing approval: a video that passes every quality check is added straight to each
+channel's Buffer **queue** (his posting slot, ~19:00 SAST). Anything that fails a check is saved as a **draft** instead.
+Never use shareNow.
 
 ## The daily cycle (SAST)
 1. **Evening (Claude):** write the next story from `system/queue.md`, make Gogo's voice and put the image prompts in the Drive doc.
 2. **07:00 (Gemini scheduled action):** Gemini reads the Drive doc and makes the images. Brandon saves them to the story's Drive folder.
-3. **Afternoon (Claude):** pull the images, build the video, push it to GitHub, save YouTube and TikTok drafts in Buffer and tell Brandon.
+3. **Afternoon (Claude):** pull the images, build the video, push it to GitHub, add it to the YouTube, TikTok and Instagram queues in Buffer
+   (drafts if a check fails) and tell Brandon.
 
 ## Fixed facts
 - Repo: `Brbrandonbass/africa-after-dark` (public). If it isn't in the session, attach it with add_repo (push access) and clone it.
@@ -69,11 +72,15 @@ Nothing is ever published without his approval: Buffer posts are always saved as
    and the intro/outro.
 4. Copy `jobs/<slug>/short.mp4` to `videos/AAD_<Slug>.mp4`. Do not commit the job's images or `_build` folder
    (videos/ and the job's text and voice files only). Set status `built`, commit, push. Confirm the raw URL returns 200.
-5. Buffer: create one **draft** each for YouTube, TikTok and Instagram with the video URL and the captions from captions.md.
+5. Quality gate. The video passes only if ALL are true: every image was present, full size and not a grid; the build log says
+   "captions timed by forced alignment"; total length is 30s to 3:00; you looked at frames from the intro, middle and outro
+   and captions are readable and on the right scene; the raw GitHub URL returns 200.
+   Buffer: for each of YouTube, TikTok and Instagram create the post with the video URL and the captions from captions.md.
+   YouTube metadata: type short, title from captions.md, categoryId "24", madeForKids false, privacy public.
    Instagram channel is africaafterdark2026 (service instagram): post type reel, shouldShareToFeed true. If captions.md has no
-   Instagram section, write one in the same style.
-   Never publish or queue without Brandon saying yes.
-6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, that the drafts are waiting in
-   Buffer for his yes, and the YouTube, TikTok and Instagram captions. If a story was skipped because the images aren't in Drive yet, say
+   Instagram section, write one in the same style. If the gate PASSED: mode addToQueue (no saveToDraft). If ANY check
+   FAILED: saveToDraft true, and say which check failed.
+6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, whether it was queued for the next slot (and that he can delete it in Buffer before it
+   goes out) or held as drafts and why, and the YouTube, TikTok and Instagram captions. If a story was skipped because the images aren't in Drive yet, say
    so in one line.
 7. If nothing was `written` or no images were found, end quietly with one line saying what's missing.
