@@ -85,3 +85,17 @@ Never use shareNow.
    goes out) or held as drafts and why, and the YouTube, TikTok and Instagram captions. If a story was skipped because the images aren't in Drive yet, say
    so in one line.
 7. If nothing was `written` or no images were found, end quietly with one line saying what's missing.
+
+## SUNDAY RUN: weekly long video (YouTube only)
+1. Pull the repo. Collect every story in `system/queue.md` with status `built` or `done` whose slug is not yet listed in
+   `system/compilations.md`, in queue order. Need at least 3; if fewer, end quietly with one line.
+2. `python3 system/compile_long.py --out videos/AAD_Week_<YYYY-MM-DD>.mp4 --title "Africa After Dark: <short theme>"
+   videos/AAD_<Slug>.mp4 ...` (one file per story). It makes a 16:9 video: Gogo's intro once, the stories, her outro once.
+   Look at frames from the start, middle and end.
+3. Keep the file under ~95 MB (GitHub limit 100 MB): if bigger, split into two compilations. Commit, push, check the raw
+   URL returns 200. Add the line to compilations.md.
+4. Buffer YouTube only: type regularVideo, categoryId "24", madeForKids false, privacy public, mode customScheduled at
+   Sunday 17:00 SAST. Title like "African Myths & Legends by the Fire 🔥 | <story names, short> | Africa After Dark".
+   Description: one line per story with its start time (chapters, first one 0:00) + "New story every night with Gogo."
+   + 3 hashtags. Same quality gate as the daily run; if it fails, save as a draft.
+5. Message Brandon: video length, stories in it, link, and when it posts.
