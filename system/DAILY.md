@@ -79,7 +79,8 @@ Never use shareNow.
    YouTube metadata: type short, title from captions.md, categoryId "24", madeForKids false, privacy public.
    Instagram channel is africaafterdark2026 (service instagram): post type reel, shouldShareToFeed true. If captions.md has no
    Instagram section, write one in the same style. If the gate PASSED: mode addToQueue (no saveToDraft). If ANY check
-   FAILED: saveToDraft true, and say which check failed.
+   FAILED: saveToDraft true, and say which check failed. All three channels get the SAME mode: never queue some and draft
+   others. Afterwards list_posts and confirm all three show status scheduled (or all draft).
 6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, whether it was queued for the next slot (and that he can delete it in Buffer before it
    goes out) or held as drafts and why, and the YouTube, TikTok and Instagram captions. If a story was skipped because the images aren't in Drive yet, say
    so in one line.
