@@ -2,13 +2,13 @@
 
 This is the instruction sheet for Claude's scheduled runs. Brandon owns the channel.
 Since 3 Dec 2026 Brandon has given standing approval: a video that passes every quality check is added straight to each
-channel's Buffer **queue** (his posting slot, ~19:00 SAST). Anything that fails a check is saved as a **draft** instead.
+channel in Buffer, scheduled for **19:00 SAST** (all three channels at the same time, every night). Anything that fails a check is saved as a **draft** instead.
 Never use shareNow.
 
 ## The daily cycle (SAST)
 1. **Evening (Claude):** write the next story from `system/queue.md`, make Gogo's voice and put the image prompts in the Drive doc.
 2. **07:00 (Gemini scheduled action):** Gemini reads the Drive doc and makes the images. Brandon saves them to the story's Drive folder.
-3. **Afternoon (Claude):** pull the images, build the video, push it to GitHub, add it to the YouTube, TikTok and Instagram queues in Buffer
+3. **Afternoon (Claude):** pull the images, build the video, push it to GitHub, schedule it on YouTube, TikTok and Instagram in Buffer for 19:00 SAST
    (drafts if a check fails) and tell Brandon.
 
 ## Fixed facts
@@ -78,10 +78,12 @@ Never use shareNow.
    Buffer: for each of YouTube, TikTok and Instagram create the post with the video URL and the captions from captions.md.
    YouTube metadata: type short, title from captions.md, categoryId "24", madeForKids false, privacy public.
    Instagram channel is africaafterdark2026 (service instagram): post type reel, shouldShareToFeed true. If captions.md has no
-   Instagram section, write one in the same style. If the gate PASSED: mode addToQueue (no saveToDraft). If ANY check
+   Instagram section, write one in the same style. If the gate PASSED: mode customScheduled, dueAt 19:00 SAST (+02:00) today, the SAME time on all three channels (no saveToDraft).
+   Never use addToQueue: the channels' own Buffer queue slots differ and are not 19:00. If it is already past ~18:45 SAST,
+   or that 19:00 slot already has an Africa After Dark post, use 19:00 the next free day instead. If ANY check
    FAILED: saveToDraft true, and say which check failed. All three channels get the SAME mode: never queue some and draft
    others. Afterwards list_posts and confirm all three show status scheduled (or all draft).
-6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, whether it was queued for the next slot (and that he can delete it in Buffer before it
+6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, whether it was scheduled for 19:00 (and which day) (and that he can delete it in Buffer before it
    goes out) or held as drafts and why, and the YouTube, TikTok and Instagram captions. If a story was skipped because the images aren't in Drive yet, say
    so in one line.
 7. If nothing was `written` or no images were found, end quietly with one line saying what's missing.
