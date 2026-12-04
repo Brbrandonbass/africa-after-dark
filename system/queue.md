@@ -22,7 +22,7 @@ the kind of the one before it, swap it with the one after.
 | 13 | whydeath | Why death came: Unkulunkulu and the slow chameleon (Zulu) | why story | done |
 | 14 | kongamato | Kongamato, Zambia's "overwhelmer of boats" | creature | built |
 | 15 | abatwa | Abatwa, Zulu warriors so tiny they ride ants | little people | built |
-| 16 | baobab | Why the baobab grows upside down | why story | |
+| 16 | baobab | Why the baobab grows upside down | why story | written |
 | 17 | sasabonsam | Sasabonsam, the Ashanti thing hanging from trees | creature | |
 | 18 | lwanda | Lwanda Magere, the Luo warrior whose strength lived in his shadow | hero legend | |
 | 19 | mamlambo | Mamlambo, river goddess of the Eastern Cape | water spirit | |
