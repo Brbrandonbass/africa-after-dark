@@ -27,7 +27,7 @@ the kind of the one before it, swap it with the one after.
 | 18 | lwanda | Lwanda Magere, the Luo warrior whose strength lived in his shadow | hero legend | built |
 | 19 | mamlambo | Mamlambo, river goddess of the Eastern Cape | water spirit | built |
 | 20 | zebra | Why the zebra has stripes | why story | built |
-| 21 | kalanoro | Kalanoro, Madagascar's forest people with backwards feet | little people | |
+| 21 | kalanoro | Kalanoro, Madagascar's forest people with backwards feet | little people | written |
 | 22 | kintu | Kintu and Nambi: how death followed a bride (Buganda) | legend | |
 | 23 | mokele | Mokele-mbembe, the Congo creature that blocks rivers | creature | |
 | 24 | tortoise | Why the tortoise's shell is cracked (Igbo) | why story | |
