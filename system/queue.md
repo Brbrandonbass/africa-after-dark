@@ -30,7 +30,7 @@ the kind of the one before it, swap it with the one after.
 | 21 | kalanoro | Kalanoro, Madagascar's forest people with backwards feet | little people | built |
 | 22 | kintu | Kintu and Nambi: how death followed a bride (Buganda) | legend | built |
 | 23 | mokele | Mokele-mbembe, the Congo creature that blocks rivers | creature | built |
-| 24 | tortoise | Why the tortoise's shell is cracked (Igbo) | why story | |
+| 24 | tortoise | Why the tortoise's shell is cracked (Igbo) | why story | written |
 | 25 | isitwalangcengce | Isitwalangcengce, the Zulu beast with a basket on its head | creature | |
 | 26 | sundiata | Sundiata, the Lion King of Mali | hero legend | |
 | 27 | ilomba | Ilomba, the Zambian snake with its owner's face | creature | |
