@@ -31,7 +31,7 @@ the kind of the one before it, swap it with the one after.
 | 22 | kintu | Kintu and Nambi: how death followed a bride (Buganda) | legend | built |
 | 23 | mokele | Mokele-mbembe, the Congo creature that blocks rivers | creature | built |
 | 24 | tortoise | Why the tortoise's shell is cracked (Igbo) | why story | built |
-| 25 | isitwalangcengce | Isitwalangcengce, the Zulu beast with a basket on its head | creature | |
+| 25 | isitwalangcengce | Isitwalangcengce, the Zulu beast with a basket on its head | creature | written |
 | 26 | sundiata | Sundiata, the Lion King of Mali | hero legend | |
 | 27 | ilomba | Ilomba, the Zambian snake with its owner's face | creature | |
 | 28 | mosquito | Why mosquitoes buzz in your ear | why story | |
