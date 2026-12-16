@@ -17,8 +17,8 @@ Never use shareNow.
   remove the backslash). NEVER print it, put it in a message, commit it, or write it anywhere in the repo.
 - `generativelanguage.googleapis.com` is an allowed domain. Generate with
   `python3 system/gen_images.py --job jobs/<slug>` (9:16) or `--aspect 16:9` for long videos. Model gemini-2.5-flash-image
-  (~$0.04/image, prepaid AI Studio credit). If it stops with 402/401/403 (no credit / bad key), do not retry: save the
-  posts as nothing, keep the story `written`, and tell Brandon the API needs topping up.
+  (~$0.04/image, prepaid AI Studio credit). If it stops with 402/401/403 (no credit / bad key), do not retry: post
+  nothing, keep the story `written`, and tell Brandon the API needs topping up.
 - Don't regenerate images that already exist; at most one redo per bad image (grid, text in image, wrong subject).
 
 ## Fixed facts
