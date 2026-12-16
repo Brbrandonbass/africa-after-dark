@@ -108,6 +108,10 @@ Never use shareNow.
    + 3 hashtags. Same quality gate as the daily run; if it fails, save as a draft.
 5. Message Brandon: video length, stories in it, link, and when it posts.
 
+## Channel links
+YouTube: https://www.youtube.com/@AfricaAfterDarkTales (put it at the end of every YouTube description, and in
+Instagram/TikTok captions as "Full stories: YouTube @AfricaAfterDarkTales").
+
 ## Captions: always invite the vote
 Every daily story's captions end with "Want the full-length version? Vote every Friday 🔥" (YouTube description,
 TikTok caption, Instagram caption). On Instagram also set metadata.instagram.firstComment to
