@@ -42,6 +42,7 @@ Never use shareNow.
    - YouTube: title = the hook line, not a description (under 70 characters, ends with a hashtag like #shorts only if under 60s), description (2 to 3 sentences + region
      + "New story every night with Gogo."), 5 to 8 hashtags.
    - TikTok: one caption with 4 to 6 hashtags.
+   - Every caption ends with the vote invite (see "Captions: always invite the vote" below).
    - Instagram: the TikTok hook line + one sentence naming the people/place + "New story every night.", then EXACTLY 5 hashtags (Instagram allows max 5)
      including #africaafterdark.
 3. Make Gogo's voice from the script lines joined with spaces; save as `jobs/<slug>/voice.mp3`. Check its length with ffprobe
@@ -106,3 +107,34 @@ Never use shareNow.
    Description: one line per story with its start time (chapters, first one 0:00) + "New story every night with Gogo."
    + 3 hashtags. Same quality gate as the daily run; if it fails, save as a draft.
 5. Message Brandon: video length, stories in it, link, and when it posts.
+
+## Captions: always invite the vote
+Every daily story's captions end with "Want the full-length version? Vote every second Friday 🔥" (YouTube description,
+TikTok caption, Instagram caption). On Instagram also set metadata.instagram.firstComment to
+"Which story should Gogo tell in full? 🔥 Watch for Friday's vote."
+
+## FRIDAY RUN: viewer vote (every second Friday)
+1. Pull the repo. If the last line of `system/votes.md` is less than 10 days old, end quietly.
+2. Pick the 3 options: Buffer list_posts (status sent, includeMetrics) for posts sent since the last vote (or the last 14
+   days). Group by story (same video). Score each story = Instagram Views + YouTube Video Views + TikTok (Reactions +
+   Comments + Shares) x 10. Take the top 3 stories that have a video in videos/ and are not already in votes.md.
+   (Scoring leans on Instagram/YouTube/engagement because TikTok view counts are distorted by paid boosts.)
+3. `python3 system/build_vote.py --out videos/AAD_Vote_<YYYY-MM-DD>.mp4 <slug1> <slug2> <slug3>` (also writes
+   `videos/AAD_Vote_<YYYY-MM-DD>_story.jpg`). Look at a frame from each card and the end card. Commit, push, check URLs.
+4. Buffer, all three channels, mode addToQueue (normal 19:00 slot):
+   - Caption: "Which story should Gogo tell in FULL? 🔥 Comment 1, 2 or 3! 1. <title> 2. <title> 3. <title>" +
+     #africaafterdark #africanfolklore #africanmyths (YouTube title: "Which story should Gogo tell in full? 🔥 Vote!").
+   - Instagram Story: the _story.jpg image, metadata.instagram type story, schedulingType notification (Brandon posts it
+     himself from Buffer's reminder so he can add the poll sticker 1/2/3 in the empty lower half).
+5. Append to votes.md: date | slug1, slug2, slug3 | (winner pending) |. Commit, push.
+6. Message Brandon: the three options and why they were picked (scores), that the vote posts at 19:00, that the Story
+   reminder needs the poll sticker, and: "On Sunday, tell me the winner and I'll make the full-length version."
+
+## LONG VIDEO (on request, after Brandon reports a vote winner)
+Write a 10 to 12 minute version (1,500 to 1,800 words) of the winning story for a general audience, richer detail and
+more scenes than the Short, in Gogo's voice, hook-first. About 35 scenes, one image each, 16:9 horizontal prompts
+(same style line but "Horizontal 16:9"). Voice in chunks of up to ~4,000 characters with the same voice settings,
+joined with ffmpeg. Build with `python3 system/build_short.py --job jobs/<slug>_long --wide` once the wide mode exists
+(until then ask Brandon before building). Publish on YouTube only, type regularVideo, madeForKids false, at the next
+vote Friday 17:00 SAST, title "<Story>: The Full Legend 🔥 | African Folklore | Africa After Dark", with chapters.
+Update votes.md with the file name.
