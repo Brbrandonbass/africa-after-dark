@@ -34,7 +34,7 @@ the kind of the one before it, swap it with the one after.
 | 25 | isitwalangcengce | Isitwalangcengce, the Zulu beast with a basket on its head | creature | written |
 | 26 | sundiata | Sundiata, the Lion King of Mali | hero legend | built |
 | 27 | ilomba | Ilomba, the Zambian snake with its owner's face | creature | built |
-| 28 | mosquito | Why mosquitoes buzz in your ear | why story | |
+| 28 | mosquito | Why mosquitoes buzz in your ear | why story | written |
 | 29 | ammit | Ammit, devourer of hearts (Egypt) | creature | |
 | 30 | modjadji | Modjadji, the Rain Queen of Limpopo | legend | |
 | 31 | bouda | Bouda, Ethiopia's werehyenas | shapeshifter | |
