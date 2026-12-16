@@ -6,10 +6,20 @@ channel in Buffer, scheduled for **19:00 SAST** (all three channels at the same 
 Never use shareNow.
 
 ## The daily cycle (SAST)
-1. **Evening (Claude):** write the next story from `system/queue.md`, make Gogo's voice and put the image prompts in the Drive doc.
-2. **07:00 (Gemini scheduled action):** Gemini reads the Drive doc and makes the images. Brandon saves them to the story's Drive folder.
-3. **Afternoon (Claude):** pull the images, build the video, push it to GitHub, schedule it on YouTube, TikTok and Instagram in Buffer for 19:00 SAST
-   (drafts if a check fails) and tell Brandon.
+1. **Evening (Claude):** write the next story from `system/queue.md`, make Gogo's voice and save the image prompts in the job.
+2. **Afternoon (Claude):** generate the images with the Gemini API, build the video, push it to GitHub, add it to the
+   YouTube, TikTok and Instagram queues in Buffer (drafts if a check fails) and tell Brandon.
+(Since 17 Dec 2026 images come from the Gemini API, not the Gemini app; Brandon no longer saves images to Drive.)
+
+## Gemini API (images)
+- Key: in Brandon's PRIVATE Google Doc "AAD secret - do not share" (Drive file id 1-MqPA2K1uTx3LQBctN19oAQS3ah7EKv1oJi3S9RTigM).
+  Read it with the Drive connector and write it to ~/.aad/gemini_key with `umask 077` (Google Docs may escape `_` as `\_`:
+  remove the backslash). NEVER print it, put it in a message, commit it, or write it anywhere in the repo.
+- `generativelanguage.googleapis.com` is an allowed domain. Generate with
+  `python3 system/gen_images.py --job jobs/<slug>` (9:16) or `--aspect 16:9` for long videos. Model gemini-2.5-flash-image
+  (~$0.04/image, prepaid AI Studio credit). If it stops with 402/401/403 (no credit / bad key), do not retry: save the
+  posts as nothing, keep the story `written`, and tell Brandon the API needs topping up.
+- Don't regenerate images that already exist; at most one redo per bad image (grid, text in image, wrong subject).
 
 ## Fixed facts
 - Repo: `Brbrandonbass/africa-after-dark` (public). If it isn't in the session, attach it with add_repo (push access) and clone it.
@@ -47,30 +57,19 @@ Never use shareNow.
      including #africaafterdark.
 3. Make Gogo's voice from the script lines joined with spaces; save as `jobs/<slug>/voice.mp3`. Check its length with ffprobe
    (aim 60 to 90s; up to 100s is fine).
-4. Drive: create the folder `Images/<Story Name>` (parent `10SUOXvjav5gY-wj4ehUM5VefBQ7ovxUu`). Find the existing
-   "Next story prompts" doc in "Africa After Dark", trash it, and create a new Google Doc with the same title in
-   `1vi3PaHxZ1I8RefsmtKZcblwYD6FMgC3Z` (textContent, it converts to a Doc). Content:
-   - Header: story name, tomorrow's date, "Save images to: Africa After Dark/Images/<Story Name>/ (named 1 to N, in order)".
-   - The line: "Generate the following N images as N SEPARATE, individual images. Create them one at a time, one image per
-     prompt. Do NOT combine them into a grid, collage, panel or single image. Each image must be its own standalone vertical
-     9:16 picture."
-   - Then "Image 1: ..." to "Image N:" (N = number of script lines). **Every prompt is complete on its own** and ends with the
-     style line: "Vertical 9:16. Dark cinematic folklore style, teal moonlight with warm amber highlights, heavy mist, deep shadows,
-     film grain, photorealistic, no text, no watermark." Region-accurate people, clothing, homes and landscape in each prompt.
-     Tasteful: no gore, no nudity.
+4. Save the image prompts as `jobs/<slug>/prompts.json`: a JSON list of N strings (N = number of script lines), each a
+   COMPLETE prompt on its own: region-accurate people, clothing, homes and landscape, tasteful (no gore, no nudity),
+   one single image (never a grid or collage), ending with the style line: "Vertical 9:16. Dark cinematic folklore style,
+   teal moonlight with warm amber highlights, heavy mist, deep shadows, film grain, photorealistic, no text, no watermark."
 5. Set the story's status to `written`, commit ("Write <story>") and push.
-6. Send Brandon a short message: tonight's story, the title, the video length, and that the prompts are in the Drive doc for
-   tomorrow's 07:00 Gemini run.
+6. Send Brandon a short message: tonight's story, the title and the voice length.
 
 ## AFTERNOON RUN: build and queue
 1. Pull the repo. Find every story with status `written`, oldest first.
-2. For each: look in Drive for `Images/<Story Name>` and list its image files. If there are fewer images than script lines,
-   skip it. Otherwise download each one with
-   `curl -L -o jobs/<slug>/<n>.<ext> "https://drive.google.com/uc?export=download&id=<fileId>"`, then LOOK at every image and match
-   each one to its prompt in the Drive doc / script line to set the order 1..N. Never trust file names or upload order
-   (iPhone uploads arrive as IMG_xxxx in reverse or random order). Use only real JPG/PNG files of at least ~700px wide;
-   ignore extensionless files (those are Gemini web pages) and tiny previews under ~400px. Check each is a real image (not HTML) and not a
-   grid of several pictures; if one is a grid, skip the story and tell Brandon which image to redo.
+2. For each: get the key (see "Gemini API"), then `python3 system/gen_images.py --job jobs/<slug>`. If the job has no
+   prompts.json (older stories), first check Drive `Images/<Story Name>` for images Brandon saved (use those, ordered by
+   looking at them), otherwise rebuild prompts.json from the "Next story prompts" Google Doc. LOOK at every image: one
+   picture (not a grid), no text, right subject and people. Redo a bad one once (delete it and rerun the script).
 3. Build: `python3 system/build_short.py --job jobs/<slug>`. Watch a few frames (ffmpeg to jpg, then look) to check captions
    and the intro/outro.
 4. The build makes two files: `short.mp4` (with Gogo's intro, for TikTok and the weekly long video) and `short_hook.mp4`
