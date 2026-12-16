@@ -364,10 +364,9 @@ def main():
             if c and os.path.exists(c): return c
         return None
     intro, outro = pick(a.intro, "intro"), pick(a.outro, "outro")
-    parts = [x for x in [intro, out, outro] if x]
-    if len(parts) == 1:
-        shutil.copy(out, final)
-    else:
+    def join(parts, dest):
+        if len(parts) == 1:
+            shutil.copy(parts[0], dest); return
         ins, fc = [], []
         for i, pth in enumerate(parts):
             ins += ["-i", pth]
@@ -378,7 +377,12 @@ def main():
         fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
         run(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
              "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", final])
+             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", dest])
+    join([x for x in [intro, out, outro] if x], final)
+    # Hook version for YouTube Shorts and Instagram Reels: no Gogo intro, the story starts on frame one.
+    hook = os.path.splitext(final)[0] + "_hook.mp4"
+    join([x for x in [out, outro] if x], hook)
+    print(f"hook version: {hook} ({duration(hook):.1f}s)")
     print(f"done: {final} ({duration(final):.1f}s; intro={'yes' if intro else 'no'}, outro={'yes' if outro else 'no'})")
 
 

@@ -27,17 +27,19 @@ Never use shareNow.
 
 ## Story rules
 - Audience is everyone, not children (monetisation). Folklore, myths and legends generally, not only scary ones.
-- Gogo tells it: 60 to 90 seconds spoken (150 to 190 words MAX, count them), 10 to 12 lines, one line per image. First line:
-  "This is the story of <name>." Last line lands the ending or the lesson. Warm, vivid, a little eerie when the story is.
+- Gogo tells it: 60 to 90 seconds spoken (150 to 190 words MAX, count them), 10 to 12 lines, one line per image. First line is the HOOK: the most gripping
+  line of the story (the danger, the twist or the question), e.g. "No spear could wound him... until his bride betrayed him."
+  Never open with "This is the story of" or a slow scene-setting line. Last line lands the ending or the lesson. Warm, vivid, a little eerie when the story is.
   Gogo's own intro ("Come. Sit...") and outro are separate clips: never write them into the script.
 - Accurate to the people and region of the story: name the people, the place, the land, clothing and homes correctly.
 - Never two of the same kind in a row (see queue.md).
 
 ## EVENING RUN: write the next story
 1. Pull the repo. In `system/queue.md` take the first row with a blank status (swap with the next if it repeats the previous kind).
-2. Write `jobs/<slug>/script.txt` (one line per scene, nothing else), `jobs/<slug>/title.txt` (a short hook title, max ~6 words)
+2. Write `jobs/<slug>/script.txt` (one line per scene, nothing else), `jobs/<slug>/title.txt` (the hook in max ~6 words; it is
+   shown on screen in the first 2 seconds)
    and `jobs/<slug>/captions.md` with:
-   - YouTube: title (under 70 characters, ends with a hashtag like #shorts only if under 60s), description (2 to 3 sentences + region
+   - YouTube: title = the hook line, not a description (under 70 characters, ends with a hashtag like #shorts only if under 60s), description (2 to 3 sentences + region
      + "New story every night with Gogo."), 5 to 8 hashtags.
    - TikTok: one caption with 4 to 6 hashtags.
    - Instagram: the TikTok hook line + one sentence naming the people/place + "New story every night.", then EXACTLY 5 hashtags (Instagram allows max 5)
@@ -70,12 +72,15 @@ Never use shareNow.
    grid of several pictures; if one is a grid, skip the story and tell Brandon which image to redo.
 3. Build: `python3 system/build_short.py --job jobs/<slug>`. Watch a few frames (ffmpeg to jpg, then look) to check captions
    and the intro/outro.
-4. Copy `jobs/<slug>/short.mp4` to `videos/AAD_<Slug>.mp4`. Do not commit the job's images or `_build` folder
+4. The build makes two files: `short.mp4` (with Gogo's intro, for TikTok and the weekly long video) and `short_hook.mp4`
+   (no intro, story starts on frame one, for YouTube Shorts and Instagram Reels). Copy them to `videos/AAD_<Slug>.mp4`
+   and `videos/AAD_<Slug>_hook.mp4`. Do not commit the job's images or `_build` folder
    (videos/ and the job's text and voice files only). Set status `built`, commit, push. Confirm the raw URL returns 200.
 5. Quality gate. The video passes only if ALL are true: every image was present, full size and not a grid; the build log says
    "captions timed by forced alignment"; total length is 30s to 3:00; you looked at frames from the intro, middle and outro
    and captions are readable and on the right scene; the raw GitHub URL returns 200.
-   Buffer: for each of YouTube, TikTok and Instagram create the post with the video URL and the captions from captions.md.
+   Buffer: for each of YouTube, TikTok and Instagram create the post with the captions from captions.md. Video URL:
+   TikTok uses AAD_<Slug>.mp4; YouTube and Instagram use AAD_<Slug>_hook.mp4. Check both raw URLs return 200.
    YouTube metadata: type short, title from captions.md, categoryId "24", madeForKids false, privacy public.
    Instagram channel is africaafterdark2026 (service instagram): post type reel, shouldShareToFeed true. If captions.md has no
    Instagram section, write one in the same style. If the gate PASSED: mode customScheduled, dueAt 19:00 SAST (+02:00) today, the SAME time on all three channels (no saveToDraft).
