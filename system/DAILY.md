@@ -94,7 +94,7 @@ Never use shareNow.
    so in one line.
 7. If nothing was `written` or no images were found, end quietly with one line saying what's missing.
 
-## SUNDAY RUN: weekly long video (YouTube only)
+## SUNDAY RUN: weekly compilation (PAUSED since 16 Dec 2026: replaced by the voted long video)
 1. Pull the repo. Collect every story in `system/queue.md` with status `built` or `done` whose slug is not yet listed in
    `system/compilations.md`, in queue order. Need at least 3; if fewer, end quietly with one line.
 2. `python3 system/compile_long.py --out videos/AAD_Week_<YYYY-MM-DD>.mp4 --title "Africa After Dark: <short theme>"
@@ -109,17 +109,16 @@ Never use shareNow.
 5. Message Brandon: video length, stories in it, link, and when it posts.
 
 ## Captions: always invite the vote
-Every daily story's captions end with "Want the full-length version? Vote every second Friday 🔥" (YouTube description,
+Every daily story's captions end with "Want the full-length version? Vote every Friday 🔥" (YouTube description,
 TikTok caption, Instagram caption). On Instagram also set metadata.instagram.firstComment to
 "Which story should Gogo tell in full? 🔥 Watch for Friday's vote."
 
-## FRIDAY RUN: viewer vote (every second Friday)
-1. Pull the repo. If the last line of `system/votes.md` is less than 10 days old, end quietly.
-2. Pick the 3 options: Buffer list_posts (status sent, includeMetrics) for posts sent since the last vote (or the last 14
-   days). Group by story (same video). Score each story = Instagram Views + YouTube Video Views + TikTok (Reactions +
-   Comments + Shares) x 10. Ignore stories that have already WON a vote. Split the fortnight into week 1 (older 7 days)
-   and week 2 (newest 7 days). Option 1 = top story of week 1. Option 2 = top story of week 2. Option 3 = the highest
-   remaining story from either week, or the last vote's runner-up if it scores higher. Each must have a video in videos/.
+## FRIDAY RUN: viewer vote (every Friday)
+1. Pull the repo.
+2. Pick the 3 options: Buffer list_posts (status sent, includeMetrics) for posts sent in the last 7 days. Group by story
+   (same video). Score each story = Instagram Views + YouTube Video Views + TikTok (Reactions + Comments + Shares) x 10.
+   Ignore stories that have already WON a vote. Options = the top 3 this week; if last week's runner-up scored higher
+   than this week's 3rd, it takes option 3. Each must have a video in videos/.
    (Scoring leans on Instagram/YouTube/engagement because TikTok view counts are distorted by paid boosts.)
 3. `python3 system/build_vote.py --out videos/AAD_Vote_<YYYY-MM-DD>.mp4 <slug1> <slug2> <slug3>` (also writes
    `videos/AAD_Vote_<YYYY-MM-DD>_story.jpg`). Look at a frame from each card and the end card. Commit, push, check URLs.
@@ -133,10 +132,9 @@ TikTok caption, Instagram caption). On Instagram also set metadata.instagram.fir
    reminder needs the poll sticker, and: "On Sunday, tell me the winner and I'll make the full-length version."
 
 ## LONG VIDEO (on request, after Brandon reports a vote winner)
-Write a 10 to 12 minute version (1,500 to 1,800 words) of the winning story for a general audience, richer detail and
-more scenes than the Short, in Gogo's voice, hook-first. About 35 scenes, one image each, 16:9 horizontal prompts
+Write a 6 to 8 minute version (1,000 to 1,250 words; fits the ElevenLabs Starter budget) of the winning story for a general audience, richer detail and
+more scenes than the Short, in Gogo's voice, hook-first. About 30 scenes, one image each, 16:9 horizontal prompts
 (same style line but "Horizontal 16:9"). Voice in chunks of up to ~4,000 characters with the same voice settings,
 joined with ffmpeg. Build with `python3 system/build_short.py --job jobs/<slug>_long --wide` once the wide mode exists
-(until then ask Brandon before building). Publish on YouTube only, type regularVideo, madeForKids false, at the next
-vote Friday 17:00 SAST, title "<Story>: The Full Legend 🔥 | African Folklore | Africa After Dark", with chapters.
+(until then ask Brandon before building). Publish on YouTube only, type regularVideo, madeForKids false, on Sunday 17:00 SAST (the day after Brandon reports the winner), title "<Story>: The Full Legend 🔥 | African Folklore | Africa After Dark", with chapters.
 Update votes.md with the file name.
