@@ -117,8 +117,9 @@ TikTok caption, Instagram caption). On Instagram also set metadata.instagram.fir
 1. Pull the repo. If the last line of `system/votes.md` is less than 10 days old, end quietly.
 2. Pick the 3 options: Buffer list_posts (status sent, includeMetrics) for posts sent since the last vote (or the last 14
    days). Group by story (same video). Score each story = Instagram Views + YouTube Video Views + TikTok (Reactions +
-   Comments + Shares) x 10. Take the top 3 stories that have a video in videos/ and have not already WON a vote
-   (earlier losing options may come back; a strong runner-up from the last vote can be included even if older than 14 days).
+   Comments + Shares) x 10. Ignore stories that have already WON a vote. Split the fortnight into week 1 (older 7 days)
+   and week 2 (newest 7 days). Option 1 = top story of week 1. Option 2 = top story of week 2. Option 3 = the highest
+   remaining story from either week, or the last vote's runner-up if it scores higher. Each must have a video in videos/.
    (Scoring leans on Instagram/YouTube/engagement because TikTok view counts are distorted by paid boosts.)
 3. `python3 system/build_vote.py --out videos/AAD_Vote_<YYYY-MM-DD>.mp4 <slug1> <slug2> <slug3>` (also writes
    `videos/AAD_Vote_<YYYY-MM-DD>_story.jpg`). Look at a frame from each card and the end card. Commit, push, check URLs.
