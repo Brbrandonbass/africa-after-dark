@@ -43,6 +43,11 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
   public direct URL: `https://raw.githubusercontent.com/Brbrandonbass/africa-after-dark/main/videos/<file>.mp4`.
 
 ## Story rules
+- THE FORMAT (since 18 Dec 2026): every story is "one strange rule or twist". Line 1 states it as plainly and strangely as
+  possible ("The lake you must greet upside down." / "The snake had his face... and it was always hungry." / "No spear could
+  wound him... until his bride betrayed him."). title.txt = that hook in max ~6 words. IMAGE 1 must SHOW the hook (the
+  strange thing itself), so the first frame makes sense with the sound off. The rest of the story explains it; the last line
+  pays it off. Vary settings, people, palettes and openings so it never looks mass-produced from a template.
 - Audience is everyone, not children (monetisation). Folklore, myths and legends generally, not only scary ones.
 - Gogo tells it: 60 to 90 seconds spoken (150 to 190 words MAX, count them), 10 to 12 lines, one line per image. First line is the HOOK: the most gripping
   line of the story (the danger, the twist or the question), e.g. "No spear could wound him... until his bride betrayed him."
@@ -52,7 +57,13 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
 - Never two of the same kind in a row (see queue.md).
 
 ## EVENING RUN: write the next story
-1. Pull the repo. In `system/queue.md` take the first row with a blank status (swap with the next if it repeats the previous kind).
+1. Pull the repo. DOUBLE DOWN check first: Buffer list_posts (status sent, includeMetrics) for the last 14 days. Per
+   platform, the median views is "normal". A story is a HIT if it did >= 3x normal on YouTube or Instagram, or on TikTok
+   if it's not listed as boosted in `system/boosts.md`. If there was a hit in the last 7 days and the hits log
+   (`system/hits.md`) doesn't already have it, add it with its kind and its hook, and for the next 5 stories pick blank queue
+   rows of the SAME kind (and the same type of twist) first, moving them up the queue. Still never repeat the exact same
+   creature/topic. Mention the hit in tonight's message.
+   Then in `system/queue.md` take the first row with a blank status (swap with the next if it repeats the previous kind).
 2. Write `jobs/<slug>/script.txt` (one line per scene, nothing else), `jobs/<slug>/title.txt` (the hook in max ~6 words; it is
    shown on screen in the first 2 seconds)
    and `jobs/<slug>/captions.md` with:
