@@ -58,7 +58,7 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
 
 ## EVENING RUN: write the next story
 1. Pull the repo. DOUBLE DOWN check first: Buffer list_posts (status sent, includeMetrics) for the last 14 days. Per
-   platform, the median views is "normal". A story is a HIT if it did >= 3x normal on YouTube or Instagram, or on TikTok
+   platform, the median views is "normal" (TikTok: never below 450, Brandon's usual 300-600 range). A story is a HIT if it did >= 3x normal on YouTube or Instagram, or on TikTok
    if it's not listed as boosted in `system/boosts.md`. If there was a hit in the last 7 days and the hits log
    (`system/hits.md`) doesn't already have it, add it with its kind and its hook, and for the next 5 stories pick blank queue
    rows of the SAME kind (and the same type of twist) first, moving them up the queue. Still never repeat the exact same
