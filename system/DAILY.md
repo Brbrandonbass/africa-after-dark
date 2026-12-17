@@ -11,12 +11,13 @@ Never use shareNow.
    YouTube, TikTok and Instagram queues in Buffer (drafts if a check fails) and tell Brandon.
 (Since 17 Dec 2026 images come from the Gemini API, not the Gemini app; Brandon no longer saves images to Drive.)
 
-## Gemini API (images): PAUSED since 17 Dec 2026
-Brandon may request a refund of the prepaid credit. DO NOT call the Gemini API or read the key until this line says
-it is re-enabled. Until then the daily runs use the old free-Gemini flow: the evening run ALSO writes the "Next story
-prompts" Google Doc and creates Drive `Images/<Story Name>` (see below), and the afternoon run uses Brandon's images
-from Drive (prompts.json is still written for later). Long videos: ask Brandon before generating any images.
-
+## Gemini API (images): ON until the prepaid balance (~$5.99, loaded Dec 2026) runs out
+Brandon's rule: use the remaining prepaid credit until it is finished, then stop. NEVER add funds, never enable auto-reload,
+never link another billing account. When gen_images.py stops with 402 ("prepayment credits are depleted"), the credit is
+finished: change this heading to "OFF (credit used up on <date>)", fall back to the free-Gemini flow below for good, and tell
+Brandon once that the API credit is used up and he's back to saving images from Gemini.
+The evening run ALWAYS also writes the "Next story prompts" Google Doc and creates Drive `Images/<Story Name>` (see
+EVENING step 4), so the free-Gemini fallback is ready on any day.
 - Key: in Brandon's PRIVATE Google Doc "AAD secret - do not share" (Drive file id 1-MqPA2K1uTx3LQBctN19oAQS3ah7EKv1oJi3S9RTigM).
   Read it with the Drive connector and write it to ~/.aad/gemini_key with `umask 077` (Google Docs may escape `_` as `\_`:
   remove the backslash). NEVER print it, put it in a message, commit it, or write it anywhere in the repo.
@@ -66,7 +67,7 @@ from Drive (prompts.json is still written for later). Long videos: ask Brandon b
    COMPLETE prompt on its own: region-accurate people, clothing, homes and landscape, tasteful (no gore, no nudity),
    one single image (never a grid or collage), ending with the style line: "Vertical 9:16. Dark cinematic folklore style,
    teal moonlight with warm amber highlights, heavy mist, deep shadows, film grain, photorealistic, no text, no watermark."
-   While the API is PAUSED also: create Drive folder `Images/<Story Name>` (parent `10SUOXvjav5gY-wj4ehUM5VefBQ7ovxUu`),
+   ALWAYS also: create Drive folder `Images/<Story Name>` (parent `10SUOXvjav5gY-wj4ehUM5VefBQ7ovxUu`),
    trash the old "Next story prompts" Google Doc in "Africa After Dark" (`1vi3PaHxZ1I8RefsmtKZcblwYD6FMgC3Z`) and create
    a new one with the same title: story name, date, "Save images to: Africa After Dark/Images/<Story Name>/", the line
    "Generate the following N images as N SEPARATE, individual images ... Do NOT combine them into a grid", then
@@ -76,8 +77,8 @@ from Drive (prompts.json is still written for later). Long videos: ask Brandon b
 
 ## AFTERNOON RUN: build and queue
 1. Pull the repo. Find every story with status `written`, oldest first.
-2. For each: while the API is PAUSED, use Brandon's images from Drive (skip the story if fewer than N are there). When
-   the API is enabled: get the key (see "Gemini API"), then `python3 system/gen_images.py --job jobs/<slug>`. If the job has no
+2. For each: if Brandon already saved all N images in Drive `Images/<Story Name>`, use those. Otherwise, while the API is
+   ON: get the key (see "Gemini API"), then `python3 system/gen_images.py --job jobs/<slug>`. If the job has no
    prompts.json (older stories), first check Drive `Images/<Story Name>` for images Brandon saved (use those, ordered by
    looking at them), otherwise rebuild prompts.json from the "Next story prompts" Google Doc. LOOK at every image: one
    picture (not a grid), no text, right subject and people. Redo a bad one once (delete it and rerun the script).
