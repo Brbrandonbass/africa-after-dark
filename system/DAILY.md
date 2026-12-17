@@ -23,8 +23,9 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
   remove the backslash). NEVER print it, put it in a message, commit it, or write it anywhere in the repo.
 - `generativelanguage.googleapis.com` is an allowed domain. Generate with
   `python3 system/gen_images.py --job jobs/<slug>` (9:16) or `--aspect 16:9` for long videos. Model gemini-2.5-flash-image
-  (~$0.04/image, prepaid AI Studio credit). If it stops with 402/401/403 (no credit / bad key), do not retry: post
-  nothing, keep the story `written`, and tell Brandon the API needs topping up.
+  (~$0.04/image, prepaid AI Studio credit). If it stops with 402 (credit used up): do not retry; follow the OFF rule above and
+  use Brandon's Drive images (if they aren't there yet, keep the story `written` for the next run). 401/403: tell Brandon the key
+  stopped working. Never suggest topping up.
 - Don't regenerate images that already exist; at most one redo per bad image (grid, text in image, wrong subject).
 
 ## Fixed facts
