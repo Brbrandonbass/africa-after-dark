@@ -42,6 +42,14 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
 - Buffer: use the Buffer tools, organization from get_account, YouTube and TikTok channels from list_channels. Video must be a
   public direct URL: `https://raw.githubusercontent.com/Brbrandonbass/africa-after-dark/main/videos/<file>.mp4`.
 
+## Posting calendar (Buffer limits)
+- YouTube allows only ONE post per day through Buffer. Sundays on YouTube are reserved for the long video (17:00).
+- Every channel gets at most one story a day at 19:00 SAST (customScheduled), plus the Friday vote on TikTok and Instagram.
+- When queueing a story, for EACH channel pick the next day (from today) whose 19:00 slot has no story yet for that channel
+  (YouTube: also skip Sundays and any day already holding a YouTube post). Use list_posts (status scheduled) to check.
+  If two stories are built the same day, they go on consecutive days, never the same day.
+- The Friday vote video goes to TikTok and Instagram only (YouTube keeps its daily story that day).
+
 ## Story rules
 - THE FORMAT (since 18 Dec 2026): every story is "one strange rule or twist". Line 1 states it as plainly and strangely as
   possible ("The lake you must greet upside down." / "The snake had his face... and it was always hungry." / "No spear could
@@ -149,7 +157,7 @@ TikTok caption, Instagram caption). On Instagram also set metadata.instagram.fir
    (Scoring leans on Instagram/YouTube/engagement because TikTok view counts are distorted by paid boosts.)
 3. `python3 system/build_vote.py --out videos/AAD_Vote_<YYYY-MM-DD>.mp4 <slug1> <slug2> <slug3>` (also writes
    `videos/AAD_Vote_<YYYY-MM-DD>_story.jpg`). Look at a frame from each card and the end card. Commit, push, check URLs.
-4. Buffer, all three channels, mode addToQueue (normal 19:00 slot):
+4. Buffer, TikTok and Instagram only, customScheduled Friday 19:00 (the vote; YouTube keeps its daily story):
    - Caption: "Which story should Gogo tell in FULL? 🔥 Comment 1, 2 or 3! 1. <title> 2. <title> 3. <title>" +
      #africaafterdark #africanfolklore #africanmyths (YouTube title: "Which story should Gogo tell in full? 🔥 Vote!").
    - Instagram Story: the _story.jpg image, metadata.instagram type story, schedulingType notification (Brandon posts it
