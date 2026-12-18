@@ -36,7 +36,7 @@ the kind of the one before it, swap it with the one after.
 | 27 | ilomba | Ilomba, the Zambian snake with its owner's face | creature | built |
 | 28 | mosquito | Why mosquitoes buzz in your ear | why story | built |
 | 29 | ammit | Ammit, devourer of hearts (Egypt) | creature | built |
-| 30 | modjadji | Modjadji, the Rain Queen of Limpopo | legend | |
+| 30 | modjadji | Modjadji, the Rain Queen of Limpopo | legend | written |
 | 31 | bouda | Bouda, Ethiopia's werehyenas | shapeshifter | |
 | 32 | sunmoon | Why the sun and moon live in the sky | why story | |
 | 33 | kgodumodumo | Kgodumodumo, the Sotho monster that swallowed a nation | creature | |
