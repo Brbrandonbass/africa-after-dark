@@ -38,7 +38,7 @@ the kind of the one before it, swap it with the one after.
 | 29 | ammit | Ammit, devourer of hearts (Egypt) | creature | built |
 | 30 | modjadji | Modjadji, the Rain Queen of Limpopo | legend | built |
 | 31 | bouda | Bouda, Ethiopia's werehyenas | shapeshifter | built |
-| 32 | sunmoon | Why the sun and moon live in the sky | why story | written |
+| 32 | sunmoon | Why the sun and moon live in the sky | why story | built |
 | 33 | kgodumodumo | Kgodumodumo, the Sotho monster that swallowed a nation | creature | |
 | 34 | eshu | Eshu and the two-coloured hat (Yoruba) | trickster | |
 | 35 | njuzu | Njuzu, Zimbabwe's water spirits | water spirit | |
