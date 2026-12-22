@@ -50,7 +50,8 @@ def main():
             continue
         for attempt in range(3):
             try:
-                open(out, "wb").write(one(pr, a.aspect, a.model, k)); made += 1
+                img = one(pr, a.aspect, a.model, k)
+                open(out, "wb").write(img); made += 1  # write only after a successful call (no empty files)
                 print(f"{i}/{len(prompts)} ok"); break
             except urllib.error.HTTPError as e:
                 msg = e.read().decode()[:200]
