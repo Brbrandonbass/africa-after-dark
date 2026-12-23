@@ -1,7 +1,7 @@
 # Eshu captions
 
 ## YouTube
-**Title:** Two Best Friends Nearly Killed Each Other Over One Hat 🎩 #africanmyths
+**Title:** Two Best Friends Nearly Killed Each Other Over One Hat 🎩
 
 **Description:**
 Two Yoruba farmers were the closest friends in the village, until Eshu, the trickster orisha of the crossroads, walked the path between their fields in a cap that was red on one side and white on the other. One saw red, one saw white, and only the king's court could settle it. A Yoruba tale from southwest Nigeria. New story every night with Gogo.
