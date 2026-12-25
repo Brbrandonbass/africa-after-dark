@@ -11,10 +11,10 @@ Never use shareNow.
    YouTube, TikTok and Instagram queues in Buffer (drafts if a check fails) and tell Brandon.
 (Since 17 Dec 2026 images come from the Gemini API, not the Gemini app; Brandon no longer saves images to Drive.)
 
-## Gemini API (images): ON until the prepaid balance (~$5.99, loaded Dec 2026) runs out
+## Gemini API (images): OFF (credit used up on 2026-12-22)
 Brandon's rule: use the remaining prepaid credit until it is finished, then stop. NEVER add funds, never enable auto-reload,
-never link another billing account. When gen_images.py stops with 402 ("prepayment credits are depleted"), the credit is
-finished: change this heading to "OFF (credit used up on <date>)", fall back to the free-Gemini flow below for good, and tell
+never link another billing account. When gen_images.py stops with 402 ("prepayment credits are depleted") OR with 429 naming a "free_tier" quota with
+"limit: 0" (what actually happened on 22 Dec 2026), the credit is finished: change this heading to "OFF (credit used up on <date>)", fall back to the free-Gemini flow below for good, and tell
 Brandon once that the API credit is used up and he's back to saving images from Gemini.
 The evening run ALWAYS also writes the "Next story prompts" Google Doc and creates Drive `Images/<Story Name>` (see
 EVENING step 4), so the free-Gemini fallback is ready on any day.
@@ -123,7 +123,9 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
 6. Send Brandon one message: which video is ready, its length, the GitHub link to watch it, whether it was scheduled for 19:00 (and which day) (and that he can delete it in Buffer before it
    goes out) or held as drafts and why, and the YouTube, TikTok and Instagram captions. If a story was skipped because the images aren't in Drive yet, say
    so in one line.
-7. If nothing was `written` or no images were found, end quietly with one line saying what's missing.
+7. If nothing was `written`, end quietly. But if a story is `written` and could NOT be built (no images, an API error),
+   ALWAYS send Brandon a message AND a push notification saying which story is stuck and why: never end quietly when
+   tonight's slot will be empty.
 
 ## SUNDAY RUN: weekly compilation (PAUSED since 16 Dec 2026: replaced by the voted long video)
 1. Pull the repo. Collect every story in `system/queue.md` with status `built` or `done` whose slug is not yet listed in
