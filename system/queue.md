@@ -41,7 +41,7 @@ the kind of the one before it, swap it with the one after.
 | 32 | sunmoon | Why the sun and moon live in the sky | why story | built |
 | 33 | kgodumodumo | Kgodumodumo, the Sotho monster that swallowed a nation | creature | built |
 | 34 | eshu | Eshu and the two-coloured hat (Yoruba) | trickster | built |
-| 35 | njuzu | Njuzu, Zimbabwe's water spirits | water spirit | written |
+| 35 | njuzu | Njuzu, Zimbabwe's water spirits | water spirit | built |
 | 36 | vanhunks | Van Hunks and the devil: Table Mountain's tablecloth | legend | |
 | 37 | aisha | Aisha Kandisha, Morocco's goat-footed jinn | spirit | |
 | 38 | bat | Why the bat only flies at night | why story | |
