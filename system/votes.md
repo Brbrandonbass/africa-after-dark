@@ -4,3 +4,4 @@ One line per vote: date | options 1/2/3 (slugs) | winner (Brandon reports it) | 
 Vote every Friday; Brandon reports the winner on Saturday; the long video posts Sunday 17:00.
 
 2026-12-18 | mokele, kintu, tortoise | (winner pending) |
+2026-12-25 | modjadji, bouda, isitwalangcengce | (winner pending) |
