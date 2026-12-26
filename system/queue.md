@@ -43,7 +43,7 @@ the kind of the one before it, swap it with the one after.
 | 34 | eshu | Eshu and the two-coloured hat (Yoruba) | trickster | built |
 | 35 | njuzu | Njuzu, Zimbabwe's water spirits | water spirit | built |
 | 36 | vanhunks | Van Hunks and the devil: Table Mountain's tablecloth | legend | written |
-| 37 | aisha | Aisha Kandisha, Morocco's goat-footed jinn | spirit | |
+| 37 | aisha | Aisha Kandisha, Morocco's goat-footed jinn | spirit | written |
 | 38 | bat | Why the bat only flies at night | why story | |
 | 39 | chipekwe | Chipekwe, beast of Lake Bangweulu, Zambia | creature | |
 | 40 | kaggen | Kaggen, the San mantis who made the moon | trickster | |
