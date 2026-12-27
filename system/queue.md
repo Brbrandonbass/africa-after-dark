@@ -44,13 +44,13 @@ the kind of the one before it, swap it with the one after.
 | 35 | njuzu | Njuzu, Zimbabwe's water spirits | water spirit | built |
 | 36 | vanhunks | Van Hunks and the devil: Table Mountain's tablecloth | legend | written |
 | 37 | aisha | Aisha Kandisha, Morocco's goat-footed jinn | spirit | written |
-| 38 | bat | Why the bat only flies at night | why story | |
+| 38 | bat | Why the bat only flies at night | why story | written |
 | 39 | chipekwe | Chipekwe, beast of Lake Bangweulu, Zambia | creature | |
+| 44 | hippo | Why hippos live in the water | why story | |
 | 40 | kaggen | Kaggen, the San mantis who made the moon | trickster | |
 | 41 | obayifo | Obayifo, the Ashanti witch who glows at night | witch | |
 | 42 | shango | Shango, the king who became god of thunder | god | |
 | 43 | nandibear | The Nandi Bear (chemosit), Kenya | creature | |
-| 44 | hippo | Why hippos live in the water | why story | |
 | 45 | dutchman | The Flying Dutchman off Cape Point | ghost | |
 | 46 | gikuyu | Gikuyu and Mumbi on Mount Kenya | origin legend | |
 | 47 | dhegdheer | Dhegdheer, Somalia's long-eared woman | creature | |
