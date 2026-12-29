@@ -42,14 +42,13 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
 - Buffer: use the Buffer tools, organization from get_account, YouTube and TikTok channels from list_channels. Video must be a
   public direct URL: `https://raw.githubusercontent.com/Brbrandonbass/africa-after-dark/main/videos/<file>.mp4`.
 
-## Pending catch-up (29 Dec 2026)
-- Higgsfield catch-up: vanhunks, aisha, bat, chipekwe built with 9 Higgsfield images each (lines 4, 7, 10 reuse images 3, 6, 9).
-- TikTok + Instagram scheduled 19:00: Van Hunks 29 Dec, Aisha Kandisha 30 Dec, Bat 31 Dec.
-- NOT yet scheduled: YouTube for those three (Buffer said "YouTube allows 0 posts a day" on 29 Dec, a quota block), and
-  Chipekwe on all channels (free Buffer plan caps scheduled posts at 10). AFTERNOON RUN: before building anything new,
-  schedule any `built` story that has no scheduled post yet, oldest first, on the next free 19:00 slot per channel
-  (videos are already in videos/AAD_<Name>.mp4 and _hook.mp4). If YouTube still refuses, skip YouTube and say so in the message.
-  Delete this section once all four are scheduled.
+## Pending catch-up (updated 29 Dec 2026 afternoon)
+- TikTok + Instagram scheduled 19:00: Van Hunks 29 Dec, Aisha Kandisha 30 Dec, Bat 31 Dec, Chipekwe 1 Jan 2027.
+- YouTube NOT scheduled for vanhunks, aisha, bat, chipekwe: on 29 Dec Buffer said "Automatic publishing to YouTube is not
+  available on the Free plan right now" (only Notify-Me reminders). Waiting on Brandon. AFTERNOON RUN: try YouTube once
+  (customScheduled, automatic) for the oldest of these; if Buffer still refuses, skip YouTube and say so in the message.
+  Do not use notification scheduling for YouTube unless Brandon asks. Delete this section once resolved.
+- Instagram firstComment is a paid Buffer feature: leave it out on the free plan.
 
 ## Paid images: NEVER without asking
 - Never spend Higgsfield credits (or any paid image/video credits) in a scheduled run. Only when Brandon says so in chat.
