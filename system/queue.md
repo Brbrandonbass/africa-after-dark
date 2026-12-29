@@ -42,10 +42,10 @@ the kind of the one before it, swap it with the one after.
 | 33 | kgodumodumo | Kgodumodumo, the Sotho monster that swallowed a nation | creature | built |
 | 34 | eshu | Eshu and the two-coloured hat (Yoruba) | trickster | built |
 | 35 | njuzu | Njuzu, Zimbabwe's water spirits | water spirit | built |
-| 36 | vanhunks | Van Hunks and the devil: Table Mountain's tablecloth | legend | written |
-| 37 | aisha | Aisha Kandisha, Morocco's goat-footed jinn | spirit | written |
-| 38 | bat | Why the bat only flies at night | why story | written |
-| 39 | chipekwe | Chipekwe, beast of Lake Bangweulu, Zambia | creature | written |
+| 36 | vanhunks | Van Hunks and the devil: Table Mountain's tablecloth | legend | built |
+| 37 | aisha | Aisha Kandisha, Morocco's goat-footed jinn | spirit | built |
+| 38 | bat | Why the bat only flies at night | why story | built |
+| 39 | chipekwe | Chipekwe, beast of Lake Bangweulu, Zambia | creature | built |
 | 44 | hippo | Why hippos live in the water | why story | |
 | 40 | kaggen | Kaggen, the San mantis who made the moon | trickster | |
 | 41 | obayifo | Obayifo, the Ashanti witch who glows at night | witch | |
