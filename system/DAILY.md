@@ -45,7 +45,7 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
 ## Pending catch-up (updated 29 Dec 2026 afternoon)
 - TikTok + Instagram scheduled 19:00: Van Hunks 29 Dec, Aisha Kandisha 30 Dec, Bat 31 Dec, Chipekwe 1 Jan 2027.
 - YouTube NOT scheduled for vanhunks, aisha, bat, chipekwe: on 29 Dec Buffer said "Automatic publishing to YouTube is not
-  available on the Free plan right now" (only Notify-Me reminders). Waiting on Brandon. AFTERNOON RUN: try YouTube once
+  available on the Free plan right now" (only Notify-Me reminders); refused again on 30 Dec. Waiting on Brandon. AFTERNOON RUN: try YouTube once
   (customScheduled, automatic) for the oldest of these; if Buffer still refuses, skip YouTube and say so in the message.
   Do not use notification scheduling for YouTube unless Brandon asks. Delete this section once resolved.
 - Instagram firstComment is a paid Buffer feature: leave it out on the free plan.
