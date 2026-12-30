@@ -47,7 +47,7 @@ the kind of the one before it, swap it with the one after.
 | 38 | bat | Why the bat only flies at night | why story | built |
 | 39 | chipekwe | Chipekwe, beast of Lake Bangweulu, Zambia | creature | built |
 | 44 | hippo | Why hippos live in the water | why story | written |
-| 40 | kaggen | Kaggen, the San mantis who made the moon | trickster | |
+| 40 | kaggen | Kaggen, the San mantis who made the moon | trickster | written |
 | 41 | obayifo | Obayifo, the Ashanti witch who glows at night | witch | |
 | 42 | shango | Shango, the king who became god of thunder | god | |
 | 43 | nandibear | The Nandi Bear (chemosit), Kenya | creature | |
