@@ -24,6 +24,10 @@ def duration(p):
 def video_for(slug):
     c = [f for f in glob.glob(os.path.join(ROOT, "videos", "AAD_*.mp4"))
          if os.path.basename(f)[4:-4].lower() == slug.lower()]
+    if not c:  # e.g. slug "aisha" -> AAD_AishaKandisha.mp4
+        c = [f for f in glob.glob(os.path.join(ROOT, "videos", "AAD_*.mp4"))
+             if os.path.basename(f)[4:-4].lower().startswith(slug.lower())
+             and not f.endswith("_hook.mp4") and "_Vote_" not in f and "_Week_" not in f]
     if not c:
         raise SystemExit(f"no video for {slug}")
     return c[0]
