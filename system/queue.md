@@ -50,19 +50,19 @@ the kind of the one before it, swap it with the one after.
 | 40 | kaggen | Kaggen, the San mantis who made the moon | trickster | written |
 | 41 | obayifo | Obayifo, the Ashanti witch who glows at night | witch | written |
 | 42 | shango | Shango, the king who became god of thunder | god | written |
-| 43 | nandibear | The Nandi Bear (chemosit), Kenya | creature | |
+| 43 | nandibear | The Nandi Bear (chemosit), Kenya | creature | written |
+| 47 | dhegdheer | Dhegdheer, Somalia's long-eared woman | creature | |
+| 49 | mngwa | Mngwa, Tanzania's giant grey cat | creature | |
+| 53 | emela | Emela-ntouka, "killer of elephants", Congo | creature | |
+| 56 | fanany | Fanany, Madagascar's seven-headed serpent | creature | |
 | 45 | dutchman | The Flying Dutchman off Cape Point | ghost | |
 | 46 | gikuyu | Gikuyu and Mumbi on Mount Kenya | origin legend | |
-| 47 | dhegdheer | Dhegdheer, Somalia's long-eared woman | creature | |
 | 48 | lalibela | Lalibela, churches carved by angels | legend | |
-| 49 | mngwa | Mngwa, Tanzania's giant grey cat | creature | |
 | 50 | huveane | Huveane, the Pedi trickster boy | trickster | |
 | 51 | uniondale | The Uniondale hitchhiker on the N9 | ghost | |
 | 52 | nommo | Nommo, the Dogon water spirits from the stars | spirit | |
-| 53 | emela | Emela-ntouka, "killer of elephants", Congo | creature | |
 | 54 | apep | Apep, the serpent that swallows the sun | serpent god | |
 | 55 | nehanda | Mbuya Nehanda: "my bones will rise again" | hero legend | |
-| 56 | fanany | Fanany, Madagascar's seven-headed serpent | creature | |
 | 57 | aziza | Aziza, the forest fairies of Benin who gave fire | spirit | |
 | 58 | agogwe | Agogwe, the little hairy people of Tanzania | little people | |
 | 59 | chinhoyi | Chinhoyi Caves and the Sleeping Pool | sacred place | |
