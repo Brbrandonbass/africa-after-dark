@@ -42,10 +42,10 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
 - Buffer: use the Buffer tools, organization from get_account, YouTube and TikTok channels from list_channels. Video must be a
   public direct URL: `https://raw.githubusercontent.com/Brbrandonbass/africa-after-dark/main/videos/<file>.mp4`.
 
-## Pending catch-up (updated 1 Jan 2027 afternoon)
+## Pending catch-up (updated 2 Jan 2027 afternoon)
 - TikTok + Instagram scheduled 19:00: Van Hunks 29 Dec, Aisha Kandisha 30 Dec, Bat 31 Dec, Chipekwe 1 Jan 2027.
 - YouTube NOT scheduled for vanhunks, aisha, bat, chipekwe: on 29 Dec Buffer said "Automatic publishing to YouTube is not
-  available on the Free plan right now" (only Notify-Me reminders); refused again on 30 Dec, 31 Dec and 1 Jan. Waiting on Brandon. AFTERNOON RUN: try YouTube once
+  available on the Free plan right now" (only Notify-Me reminders); refused again on 30 Dec, 31 Dec, 1 Jan and 2 Jan. Waiting on Brandon. AFTERNOON RUN: try YouTube once
   (customScheduled, automatic) for the oldest of these; if Buffer still refuses, skip YouTube and say so in the message.
   Do not use notification scheduling for YouTube unless Brandon asks. Delete this section once resolved.
 - Instagram firstComment is a paid Buffer feature: leave it out on the free plan.
