@@ -49,6 +49,11 @@ EVENING step 4), so the free-Gemini fallback is ready on any day.
   (customScheduled, automatic) for the oldest of these; if Buffer still refuses, skip YouTube and say so in the message.
   Do not use notification scheduling for YouTube unless Brandon asks. Delete this section once resolved.
 - Instagram firstComment is a paid Buffer feature: leave it out on the free plan.
+- LONG VIDEO Njuzu (vote 1 Jan, winner reported 2 Jan): `jobs/njuzu_long` has script (31 lines), voice.mp3 (6:56) and
+  prompts.json (16:9). WAITING FOR IMAGES: Brandon saves 31 images to Drive `Images/Njuzu Full Legend`
+  (folder 1tV9fhr4PrLEEBrv0NrHhPM5HIusCnNPN; prompts in the Google Doc "Njuzu full legend prompts"). ANY RUN that finds all
+  31 there: download them as 01.png..31.png (look at each), build with `--wide`, then follow LONG VIDEO. YouTube: Brandon chose a
+  Buffer REMINDER for this one (schedulingType notification, Sunday 3 Jan 17:00 SAST), not automatic. Remove this item once scheduled.
 
 ## Paid images: NEVER without asking
 - Never spend Higgsfield credits (or any paid image/video credits) in a scheduled run. Only when Brandon says so in chat.
@@ -185,6 +190,6 @@ TikTok caption, Instagram caption). On Instagram also set metadata.instagram.fir
 Write a 6 to 8 minute version (1,000 to 1,250 words; fits the ElevenLabs Starter budget) of the winning story for a general audience, richer detail and
 more scenes than the Short, in Gogo's voice, hook-first. About 30 scenes, one image each, 16:9 horizontal prompts
 (same style line but "Horizontal 16:9"). Voice in chunks of up to ~4,000 characters with the same voice settings,
-joined with ffmpeg. Build with `python3 system/build_short.py --job jobs/<slug>_long --wide` once the wide mode exists
-(until then ask Brandon before building). Publish on YouTube only, type regularVideo, madeForKids false, on Sunday 17:00 SAST (the day after Brandon reports the winner), title "<Story>: The Full Legend 🔥 | African Folklore | Africa After Dark", with chapters.
+joined with ffmpeg. Build with `python3 system/build_short.py --job jobs/<slug>_long --wide` (makes `long.mp4`, 1920x1080, no
+_hook version; Gogo's vertical intro/outro sit centred on a blurred background). Copy to `videos/AAD_<Slug>_Long.mp4`. Publish on YouTube only, type regularVideo, madeForKids false, on Sunday 17:00 SAST (the day after Brandon reports the winner), title "<Story>: The Full Legend 🔥 | African Folklore | Africa After Dark", with chapters.
 Update votes.md with the file name.

@@ -20,6 +20,8 @@ Output: <job>/short.mp4
 import argparse, glob, json, os, re, shutil, subprocess, sys, wave
 
 W, H, FPS = 1080, 1920, 30
+WIDE = False          # --wide: 1920x1080 long video (set in main)
+CAP_SIZE, CAP_FROM_BOTTOM, TITLE_SIZE = 112, 560, 128
 FADE = 0.4            # crossfade between scenes (s)
 TITLE_DUR = 2.2       # hook title card length (s)
 TAIL = 0.8            # hold on last image after voice ends (s)
@@ -180,8 +182,8 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT_NAME},112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,8,4,2,60,60,560,1
-Style: Title,{FONT_NAME},128,&H00FFFFFF,&H00FFFFFF,&H00000000,&HAA000000,0,0,0,0,100,100,2,0,1,8,6,5,70,70,0,1
+Style: Cap,{FONT_NAME},{CAP_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,8,4,2,60,60,560,1
+Style: Title,{FONT_NAME},{TITLE_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&HAA000000,0,0,0,0,100,100,2,0,1,8,6,5,70,70,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -192,7 +194,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     cut = max(1, min(len(tw) - 1, round(len(tw) / 2))) if len(tw) > 2 else len(tw)
     l1, l2 = " ".join(tw[:cut]), " ".join(tw[cut:])
     ttxt = l1 + (r"\N{\c&H3AA0FF&}" + l2 if l2 else "")
-    ev.append(f"Dialogue: 2,{ts(0)},{ts(TITLE_DUR)},Title,,0,0,0,,{{\\pos({W//2},{int(H*0.36)})\\fad(0,350)\\fscx112\\fscy112\\t(0,{int(TITLE_DUR*1000)},\\fscx100\\fscy100)}}{ttxt}")
+    ev.append(f"Dialogue: 2,{ts(0)},{ts(TITLE_DUR)},Title,,0,0,0,,{{\\pos({W//2},{int(H*(0.45 if WIDE else 0.36))})\\fad(0,350)\\fscx112\\fscy112\\t(0,{int(TITLE_DUR*1000)},\\fscx100\\fscy100)}}{ttxt}")
     # word-by-word captions: chunk of up to 3 words, the spoken word in yellow and slightly larger
     chunks = chunk_words(words, times)
     for ci, ch in enumerate(chunks):
@@ -209,7 +211,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     parts.append(r"{\c&H00E5FF&\fscx108\fscy108}" + t + r"{\c&HFFFFFF&\fscx100\fscy100}")
                 else:
                     parts.append(t)
-            pop = rf"{{\an2\pos({W // 2},{H - 560})}}" + (r"{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}" if k == 0 else "")
+            pop = rf"{{\an2\pos({W // 2},{H - CAP_FROM_BOTTOM})}}" + (r"{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}" if k == 0 else "")
             ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Cap,,0,0,0,,{pop}{' '.join(parts)}")
     with open(path, "w") as f:
         f.write(hdr + "\n".join(ev) + "\n")
@@ -217,7 +219,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ---------------------------------------------------------------- video
 def prep_image(src, dst):
-    """Crop to 9:16 cover and upscale so the zoom has room and stays smooth."""
+    """Crop to the output aspect (9:16, or 16:9 with --wide) cover and upscale so the zoom has room and stays smooth."""
     from PIL import Image
     im = Image.open(src).convert("RGB")
     # trim baked-in letterbox bars: pure-black edges, or a dark band ending in a hard straight edge
@@ -268,7 +270,12 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--intro"); ap.add_argument("--outro")
     ap.add_argument("--no-bookends", action="store_true")
+    ap.add_argument("--wide", action="store_true", help="1920x1080 long video: 16:9 images, no _hook version")
     a = ap.parse_args()
+    global W, H, WIDE, CAP_SIZE, CAP_FROM_BOTTOM, TITLE_SIZE
+    if a.wide:
+        W, H, WIDE = 1920, 1080, True
+        CAP_SIZE, CAP_FROM_BOTTOM, TITLE_SIZE = 84, 110, 120
     job = a.job.rstrip("/")
     tmp = os.path.join(job, "_build"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
 
@@ -340,7 +347,7 @@ def main():
 
     # captions + title, audio mix
     ass = os.path.join(tmp, "captions.ass"); build_ass(words, times, title, ass)
-    final = a.out or os.path.join(job, "short.mp4")
+    final = a.out or os.path.join(job, "long.mp4" if WIDE else "short.mp4")
     out = os.path.join(tmp, "story.mp4")
     vf = (f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.35:t=fill:enable='lt(t,{TITLE_DUR - 0.3})',"
           f"subtitles={ass}:fontsdir={FONT_DIR}")
@@ -370,8 +377,16 @@ def main():
         ins, fc = [], []
         for i, pth in enumerate(parts):
             ins += ["-i", pth]
-            fc.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,"
-                      f"setsar=1,format=yuv420p,fade=t=in:d=0.25,fade=t=out:st={duration(pth) - 0.25:.2f}:d=0.25[v{i}]")
+            fade = f"fade=t=in:d=0.25,fade=t=out:st={duration(pth) - 0.25:.2f}:d=0.25"
+            if WIDE:
+                # vertical Gogo clips: fit inside 16:9 over a blurred, darkened copy of themselves
+                fc.append(f"[{i}:v]fps=30,setsar=1,split[bg{i}][fg{i}];"
+                          f"[bg{i}]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.15[bb{i}];"
+                          f"[fg{i}]scale=-2:{H}[ff{i}];"
+                          f"[bb{i}][ff{i}]overlay=(W-w)/2:0,setsar=1,format=yuv420p,{fade}[v{i}]")
+            else:
+                fc.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
+                          f"setsar=1,format=yuv420p,{fade}[v{i}]")
             fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11,"
                       f"apad,atrim=0:{duration(pth):.3f}[a{i}]")
         fc.append("".join(f"[v{i}][a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=1[v][a]")
@@ -380,9 +395,10 @@ def main():
              "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", dest])
     join([x for x in [intro, out, outro] if x], final)
     # Hook version for YouTube Shorts and Instagram Reels: no Gogo intro, the story starts on frame one.
-    hook = os.path.splitext(final)[0] + "_hook.mp4"
-    join([x for x in [out, outro] if x], hook)
-    print(f"hook version: {hook} ({duration(hook):.1f}s)")
+    if not WIDE:
+        hook = os.path.splitext(final)[0] + "_hook.mp4"
+        join([x for x in [out, outro] if x], hook)
+        print(f"hook version: {hook} ({duration(hook):.1f}s)")
     print(f"done: {final} ({duration(final):.1f}s; intro={'yes' if intro else 'no'}, outro={'yes' if outro else 'no'})")
 
 
